@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathon Training Plan — Oct 11, 2026</title>
+  <meta name="description" content="18-week marathon training plan with daily workouts, weekly mileage, and long-run fueling guidance.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <h1>Marathon Training Plan</h1>
+      <p class="lede">18-week build to race day on <strong>Sunday, October 11, 2026</strong>. Four runs per week — speed, Zone 2, tempo, long — with long-run fueling progression.</p>
+
+      <div class="countdown" id="countdown">
+        <span class="num">—</span>
+        <span class="lbl">until race day</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="label">Start</div>
+          <div class="value">Mon Jun 8</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Peak Week</div>
+          <div class="value">Wk 13 · ~42 mi</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Taper</div>
+          <div class="value">Wks 16–18</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Race</div>
+          <div class="value">Sun Oct 11</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <a href="#schedule">Schedule</a>
+      <a href="#legend">Pace key</a>
+      <a href="#race-week">Race week</a>
+    </nav>
+
+    <section id="legend">
+      <h2>Pace key</h2>
+      <p class="intro">Effort references used in the schedule. Adjust by feel for heat and humidity — Z2 HR is the truth, pace is the suggestion.</p>
+      <dl class="kv">
+        <dt>E — Easy</dt><dd>Conversational, nose-breathing pace. Should feel easy at the end.</dd>
+        <dt>Z2 — Zone 2</dt><dd>Aerobic base. Heart-rate based, not pace based.</dd>
+        <dt>M — Marathon pace</dt><dd>Goal race pace. Rehearse fueling here too.</dd>
+        <dt>T — Tempo</dt><dd>Half-marathon to ~20 sec faster than M. Comfortably hard.</dd>
+        <dt>I — Interval</dt><dd>5K pace. Hard but repeatable.</dd>
+        <dt>WU / CD</dt><dd>Warm-up / cool-down, 1–2 mi easy.</dd>
+      </dl>
+
+      <div class="legend">
+        <span class="cut">Cutback week</span>
+        <span class="peak">Peak</span>
+        <span class="taper">Taper</span>
+        <span class="race">Race</span>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2>18-week schedule</h2>
+      <p class="intro">Long runs are on Saturday through week 17; race is Sunday Oct 11. Check sessions off as you complete them — progress is saved in your browser.</p>
+
+      <div class="progress-bar">
+        <div class="count">0 / 0 sessions</div>
+        <div class="track"><div class="fill"></div></div>
+        <button class="reset-btn">Reset</button>
+      </div>
+
+      <div class="scroll-x">
+        <table class="schedule">
+          <thead>
+            <tr>
+              <th>Wk</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+              <th>Sat</th>
+              <th>Sun</th>
+              <th>Total</th>
+              <th>Focus</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="race-week">
+      <h2>Race week</h2>
+      <div class="callout">
+        <strong>Carb load — Thu Oct 8 through Sat Oct 10</strong>
+        Target <strong>490–610 g carbohydrate per day</strong> for 72 hours pre-race. Lean on rice, pasta, bread, potatoes, oats, fruit, sports drinks, and gels. Keep fat and fiber moderate.
+      </div>
+      <div class="callout info">
+        <strong>Race-morning breakfast — 3 hours pre-gun</strong>
+        2 bagels + jam + banana + 16 oz sports drink (~185 g carb). This is what you've been rehearsing since week 9 — no surprises.
+      </div>
+      <div class="callout warn">
+        <strong>In-race fueling</strong>
+        60–90 g carb per hour (dual-source: gel + chew or drink). 600–1,000 mg sodium per hour. Sip every 15 min — don't wait until you're thirsty.
+      </div>
+      <div class="callout danger">
+        <strong>Nothing new on race day</strong>
+        Shoes, socks, shorts, gels, breakfast, watch settings — every single thing must have been rehearsed on the week-15 dress rehearsal.
+      </div>
+    </section>
+
+    <footer>
+      <p>Built for race day · <a href="https://github.com/lucymeadow/marathon-training" style="color: inherit;">source on GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // --- Plan data --------------------------------------------------------
+    // Each week: n, start (Mon ISO date), tag, total, focus, workouts, fueling.
+    // Day keys are mon/tue/wed/thu/fri/sat/sun. Missing days render as rest.
+    const RACE_DATE = '2026-10-11';
+    const weeks = [
+      { n:1,  start:'2026-06-08', tag:'',        total:'~21', focus:'Heat acclimate; field-test Z2 HR',
+        w:{ tue:'WU + 6×400m I + CD', wed:'30 min Z2 (~3 mi)', thu:'3 mi T', sat:'8 mi E' },
+        f:{ pre:'1 slice toast + banana + 1 tbsp honey (~60 g carb)', during:'Water + electrolytes only', sodium:'400–600 mg/hr', post:'60 g carb + 20 g protein + 24 oz fluid' } },
+      { n:2,  start:'2026-06-15', tag:'',        total:'~24', focus:'Lock Wed Z2 pace by feel',
+        w:{ tue:'WU + 8×400m I + CD', wed:'30 min Z2', thu:'4 mi T', sat:'10 mi E' },
+        f:{ pre:'1 slice toast + banana + 1 tbsp honey (~60 g carb)', during:'1 gel at 60 min mark', sodium:'400–600 mg/hr', post:'60 g carb + 20 g protein + 24 oz fluid' } },
+      { n:3,  start:'2026-06-22', tag:'',        total:'~27', focus:'Lock 1st fuel product',
+        w:{ tue:'WU + 5×800m I + CD', wed:'30 min Z2', thu:'5 mi T', sat:'12 mi E' },
+        f:{ pre:'Bagel + banana (~90 g carb)', during:'Gel every 45 min (~30 g/hr)', sodium:'500–700 mg/hr', post:'60 g carb + 20 g protein + 24 oz fluid' } },
+      { n:4,  start:'2026-06-29', tag:'cutback', total:'~23', focus:'Recovery',
+        w:{ tue:'WU + 4×800m I + CD', wed:'30 min Z2', thu:'4 mi T', sat:'9 mi E' },
+        f:{ pre:'Bagel + banana (~90 g carb)', during:'30 g/hr', sodium:'500–700 mg/hr', post:'60 g carb + 20 g protein + 24 oz fluid' } },
+      { n:5,  start:'2026-07-06', tag:'',        total:'~28', focus:'Heat peaking',
+        w:{ tue:'WU + 6×800m I + CD', wed:'35 min Z2 (~3.5 mi)', thu:'5 mi T', sat:'13 mi (last 3 @ M)' },
+        f:{ pre:'Bagel + banana + 2 tbsp jam + 8 oz sports drink (~120 g carb)', during:'Gel every 35–40 min (~30–45 g/hr)', sodium:'600–800 mg/hr', post:'70 g carb + 25 g protein + 32 oz fluid' } },
+      { n:6,  start:'2026-07-13', tag:'',        total:'~30', focus:'Race-day breakfast timing',
+        w:{ tue:'WU + 3×1 mi I + CD', wed:'35 min Z2', thu:'6 mi T', sat:'15 mi E' },
+        f:{ pre:'Bagel + banana + 2 tbsp jam + 8 oz sports drink (~120 g carb)', during:'45 g/hr', sodium:'600–800 mg/hr', post:'70 g carb + 25 g protein + 32 oz fluid' } },
+      { n:7,  start:'2026-07-20', tag:'',        total:'~33', focus:'Add 2nd carb source',
+        w:{ tue:'WU + 4×1 mi I + CD', wed:'40 min Z2 (~3.5 mi)', thu:'7 mi T', sat:'17 mi (last 4 @ M)' },
+        f:{ pre:'Oatmeal + banana + honey + 8 oz sports drink (~120 g carb)', during:'45–60 g/hr — add chews or drink', sodium:'600–1000 mg/hr', post:'70 g carb + 25 g protein + 32 oz fluid' } },
+      { n:8,  start:'2026-07-27', tag:'cutback', total:'~25', focus:'Cutback',
+        w:{ tue:'WU + 6×600m I + CD', wed:'35 min Z2', thu:'5 mi T', sat:'12 mi E' },
+        f:{ pre:'Oatmeal + banana + honey + 8 oz sports drink (~120 g carb)', during:'45 g/hr', sodium:'600–1000 mg/hr', post:'70 g carb + 25 g protein + 32 oz fluid' } },
+      { n:9,  start:'2026-08-03', tag:'',        total:'~37', focus:'Race breakfast finalized',
+        w:{ tue:'WU + 5×1 mi I + CD', wed:'45 min Z2 (~4 mi)', thu:'8 mi T', sat:'18 mi (last 5 @ M)' },
+        f:{ pre:'Race breakfast: 2 bagels + jam + banana + 16 oz sports drink (~185 g carb)', during:'60 g/hr', sodium:'700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:10, start:'2026-08-10', tag:'',        total:'~38', focus:'First 20-miler',
+        w:{ tue:'WU + 2×2 mi T + CD', wed:'45 min Z2', thu:'8 mi T', sat:'20 mi E' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'60–75 g/hr dual-source', sodium:'700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:11, start:'2026-08-17', tag:'cutback', total:'~32', focus:'Pace work in cutback',
+        w:{ tue:'WU + 4×800m I + CD', wed:'45 min Z2', thu:'6 mi T', sat:'16 mi (last 6 @ M)' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'60–75 g/hr', sodium:'700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:12, start:'2026-08-24', tag:'',        total:'~40', focus:'Big fueling week',
+        w:{ tue:'WU + 6×1 mi I + CD', wed:'45 min Z2 + 4×20 sec strides', thu:'9 mi T', sat:'20 mi (last 8 @ M)' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'75–90 g/hr', sodium:'700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:13, start:'2026-08-31', tag:'peak',    total:'~42', focus:'Peak volume',
+        w:{ tue:'WU + 3×1.5 mi T + CD', wed:'45 min Z2 + strides', thu:'10 mi (5 @ M)', sat:'22 mi E' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'75–90 g/hr', sodium:'700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:14, start:'2026-09-07', tag:'cutback', total:'~32', focus:'Cooler weather likely',
+        w:{ tue:'WU + 4×1 mi I + CD', wed:'45 min Z2', thu:'7 mi T', sat:'16 mi E' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'60–75 g/hr', sodium:'600–800 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:15, start:'2026-09-14', tag:'',        total:'~37', focus:'Dress rehearsal — lock everything',
+        w:{ tue:'WU + 5×1 mi I + CD', wed:'45 min Z2 + strides', thu:'8 mi T', sat:'20 mi dress rehearsal (race pace)' },
+        f:{ pre:'EXACT race breakfast', during:'EXACT race plan: 90 g/hr', sodium:'EXACT race plan: 700–1000 mg/hr', post:'75 g carb + 25 g protein + 36 oz fluid' } },
+      { n:16, start:'2026-09-21', tag:'taper',   total:'~27', focus:'Drop volume, keep intensity',
+        w:{ tue:'WU + 4×800m I + CD', wed:'30 min Z2', thu:'6 mi T', sat:'14 mi E' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'60 g/hr', sodium:'600–800 mg/hr', post:'65 g carb + 20 g protein' } },
+      { n:17, start:'2026-09-28', tag:'taper',   total:'~21', focus:'Stay sharp',
+        w:{ tue:'WU + 5×400m I + CD', wed:'30 min Z2', thu:'4 mi T', sat:'10 mi E' },
+        f:{ pre:'Race breakfast (~185 g carb)', during:'45 g/hr', sodium:'500–700 mg/hr', post:'65 g carb + 20 g protein' } },
+      { n:18, start:'2026-10-05', tag:'race',    total:'26.2', focus:'🏁 RACE WEEK',
+        w:{ tue:'4 mi E + 4×100m strides', wed:'Rest or 20 min walk', thu:'3 mi E + strides', sun:'🏁 RACE — 26.2 mi' },
+        carbLoad:{ thu:true, fri:true, sat:true },
+        f:{ pre:'Race breakfast 3 hr pre-gun (~185 g carb)', during:'60–90 g/hr entire race', sodium:'600–1000 mg/hr', post:'Real meal + carb-rich snack' } },
+    ];
+
+    // --- Render -----------------------------------------------------------
+    const DAY_KEYS = ['mon','tue','wed','thu','fri','sat','sun'];
+    const DAY_LABELS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function addDays(isoDate, n) {
+      const d = new Date(isoDate + 'T00:00:00');
+      d.setDate(d.getDate() + n);
+      return d;
+    }
+    function fmtDate(d) {
+      return MONTHS[d.getMonth()] + ' ' + d.getDate();
+    }
+    function isoOf(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    const todayIso = isoOf(new Date());
+    const tbody = document.getElementById('schedule-body');
+
+    weeks.forEach(week => {
+      const tagClass = week.tag ? week.tag : '';
+      const tagLabel = { cutback:'Cutback', peak:'Peak', taper:'Taper', race:'Race' }[week.tag] || '';
+
+      // Workout row
+      const tr = document.createElement('tr');
+      tr.className = 'week-row ' + tagClass;
+
+      const wkStart = new Date(week.start + 'T00:00:00');
+      const wkCell = document.createElement('td');
+      wkCell.className = 'wk';
+      wkCell.innerHTML = 'Wk ' + week.n +
+        '<small>' + fmtDate(wkStart) + '</small>' +
+        (tagLabel ? '<span class="wk-tag">' + tagLabel + '</span>' : '');
+      tr.appendChild(wkCell);
+
+      DAY_KEYS.forEach((key, i) => {
+        const td = document.createElement('td');
+        const date = addDays(week.start, i);
+        const dateIso = isoOf(date);
+        const wo = week.w[key];
+        const isCarbLoad = week.carbLoad && week.carbLoad[key];
+
+        td.className = 'day';
+        if (!wo) td.classList.add('rest');
+        if (key === 'sun' && week.tag === 'race') td.classList.add('race-day');
+        if (dateIso === todayIso) td.classList.add('today');
+
+        let html = '<span class="date">' + DAY_LABELS[i] + ' ' + date.getDate() + '</span>';
+        html += '<span class="wo">' + (wo || 'Rest') + '</span>';
+        if (isCarbLoad) html += '<span class="carbload">Carb load</span>';
+        if (wo) {
+          const id = 'w' + week.n + '-' + key;
+          html += '<input type="checkbox" data-id="' + id + '" aria-label="Mark ' + DAY_LABELS[i] + ' workout complete">';
+        }
+        td.innerHTML = html;
+        tr.appendChild(td);
+      });
+
+      const totalCell = document.createElement('td');
+      totalCell.className = 'total';
+      totalCell.textContent = week.total + ' mi';
+      tr.appendChild(totalCell);
+
+      const focusCell = document.createElement('td');
+      focusCell.className = 'focus-text';
+      focusCell.textContent = week.focus;
+      tr.appendChild(focusCell);
+
+      tbody.appendChild(tr);
+
+      // Fueling sub-row
+      const fr = document.createElement('tr');
+      fr.className = 'fuel-detail';
+      const fc = document.createElement('td');
+      fc.colSpan = 10;
+      fc.innerHTML =
+        '<div class="fuel-grid">' +
+          '<div><strong>Long-run breakfast</strong>' + week.f.pre + '</div>' +
+          '<div><strong>During — carbs</strong>' + week.f.during + '</div>' +
+          '<div><strong>During — sodium</strong>' + week.f.sodium + '</div>' +
+          '<div><strong>Within 45 min post</strong>' + week.f.post + '</div>' +
+        '</div>';
+      fr.appendChild(fc);
+      tbody.appendChild(fr);
+    });
+
+    // --- Countdown --------------------------------------------------------
+    (function() {
+      const el = document.getElementById('countdown');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const race = new Date(RACE_DATE + 'T00:00:00');
+      const days = Math.round((race - today) / (1000 * 60 * 60 * 24));
+      const num = el.querySelector('.num');
+      const lbl = el.querySelector('.lbl');
+      if (days > 0) {
+        num.textContent = days;
+        lbl.textContent = 'day' + (days === 1 ? '' : 's') + ' until race day';
+      } else if (days === 0) {
+        num.textContent = '🏁';
+        lbl.textContent = 'Race day — go get it';
+      } else {
+        num.textContent = Math.abs(days);
+        lbl.textContent = 'day' + (days === -1 ? '' : 's') + ' since race day';
+      }
+    })();
+  </script>
+  <script src="tracker.js"></script>
+</body>
+</html>
